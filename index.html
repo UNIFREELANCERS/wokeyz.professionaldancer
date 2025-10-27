@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wokeyz | Dancer - Home</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0a0a0a;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+    header {
+      position: relative;
+      height: 90vh;
+      overflow: hidden;
+    }
+    header video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    header .overlay {
+      background: rgba(0,0,0,0.6);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    header h1 {
+      font-size: 3rem;
+      color: #00ff66;
+      margin: 0;
+    }
+    header p {
+      font-size: 1.3rem;
+      color: #ddd;
+    }
+    nav {
+      background: #111;
+      padding: 12px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: #00ff66;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #fff;
+    }
+    section {
+      padding: 50px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+    h2 {
+      color: #00ff66;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .image-center {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .image-center img {
+      width: 70%;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+    }
+    /* Work Section */
+    .work-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .work-videos video {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,255,100,0.3);
+    }
+    .social-links {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .social-links a {
+      color: #00ff66;
+      margin: 0 15px;
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+    /* Gallery Grid */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .lightbox img {
+      max-width: 85%;
+      max-height: 80%;
+      border: 3px solid #00ff66;
+      border-radius: 10px;
+      box-shadow: 0 0 25px rgba(0,255,100,0.8);
+      margin-bottom: 20px;
+    }
+    .lightbox .close {
+      position: absolute;
+      top: 20px; right: 40px;
+      font-size: 40px;
+      color: #00ff66;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .lightbox .close:hover {
+      color: #fff;
+    }
+    .lightbox .prev, .lightbox .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 16px;
+      margin-top: -22px;
+      color: #00ff66;
+      font-weight: bold;
+      font-size: 35px;
+      user-select: none;
+      transition: 0.3s;
+    }
+    .lightbox .prev { left: 60px; }
+    .lightbox .next { right: 60px; }
+    .lightbox .prev:hover, .lightbox .next:hover {
+      color: #fff;
+      text-shadow: 0 0 15px #00ff66;
+    }
+    /* Contact Form */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,255,100,0.2);
+    }
+    form input, form textarea, form button {
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    form input, form textarea {
+      background: #222;
+      color: #fff;
+    }
+    form button {
+      background: #00ff66;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    form button:hover {
+      background: #00cc55;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #000;
+      color: #aaa;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header>
+    <video autoplay muted loop>
+      <source src="C:\Users\unifr\Desktop\webwokeyz\vinny.mp4" type="video/mp4">
+    </video>
+    <div class="overlay">
+      <h1>Who is Wokeyz???</h1>
+      <p>Performer | Choreographer | Mentor</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">My Work</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      From a young age, I discovered my passion for dance through the ChezAcheza Dance Foundation,
+      where I began my journey of training, discipline, and artistic growth. Over the years, I have gained
+      over 8 years of experience, blending traditional and contemporary dance styles. Today, I serve as both
+      a performer and choreographer, mentoring upcoming dancers while creating impactful pieces that tell powerful stories.
+    </p>
+    <div class="image-center">
+      <img src="2J7A0075.jpg" alt="Dance Stage Performance">
+    </div>
+  </section>
+
+  <!-- Work Section -->
+  <section id="work">
+    <h2>My Work</h2>
+    <div class="work-videos">
+      <video controls>
+        <source src="vinny.mp4" type="video/mp4">
+      </video>
+      <video controls>
+        <source src="v1.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="social-links">
+      <p>See more on:</p>
+      <a href="https://instagram.com/yourprofile" target="_blank">Instagram</a>
+      <a href="https://tiktok.com/@yourprofile" target="_blank">TikTok</a>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="g1.jpg" alt="Dance 1" onclick="openLightbox(0)">
+      <img src="g2.jpg" alt="Dance 2" onclick="openLightbox(1)">
+      <img src="g3.jpg" alt="Dance 3" onclick="openLightbox(2)">
+      <img src="g4.jpg" alt="Dance 4" onclick="openLightbox(3)">
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="" alt="Expanded image">
+    <a class="prev" onclick="changeImage(-1)">&#10094;</a>
+    <a class="next" onclick="changeImage(1)">&#10095;</a>
+  </div>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form action="https://formspree.io/f/movnroew" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My Dance Portfolio | Designed with passion by UNI Freelancers Foundation</p>
+  </footer>
+
+  <!-- Lightbox Script -->
+  <script>
+    const images = [
+      "g1.jpg",
+      "g2.jpg",
+      "g3.jpg",
+      "g4.jpg"
+    ];
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      document.getElementById("lightbox").style.display = "flex";
+      document.getElementById("lightbox-img").src = images[currentIndex];
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+    function changeImage(direction) {
+      currentIndex = (currentIndex + direction + images.length) % images.length;
+      document.getElementById("lightbox-img").src = images[currentIndex];
+    }
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowRight") changeImage(1);
+      if (event.key === "ArrowLeft") changeImage(-1);
+    });
+  </script>
+
+</body>
+</html>
+
